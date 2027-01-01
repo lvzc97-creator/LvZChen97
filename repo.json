@@ -1,0 +1,19 @@
+{
+ "name": "哥哥的源",
+ "description": "普通 iPhone Dock 透明",
+ "packages": [
+  {
+   "id": "com.lzc.cleardockbar",
+   "name": "ClearDockBar",
+   "version": "1.0",
+   "author": "灭建国",
+   "description": "普通 iPhone Dock 背景透明，图标站在壁纸上。",
+   "section": "Dock",
+   "only": "bar",
+   "file": "com.lzc.cleardockbar-1.0.json",
+   "sha256": "13a7fee05a84e3558945f8051b1ceac2674c2e37ebcf3209a5ff6fd221b92f4e",
+   "icon": "com.lzc.cleardockbar.png"
+  }
+ ],
+ "icon": "icon.png"
+}

@@ -1,0 +1,21 @@
+{
+ "id": "com.lzc.cleardockbar",
+ "name": "ClearDockBar",
+ "version": "1.0",
+ "author": "灭建国",
+ "description": "普通 iPhone Dock 背景透明，图标站在壁纸上。",
+ "section": "Dock",
+ "only": "bar",
+ "prefs": [
+  {
+   "key": "opacity",
+   "title": "背景不透明度 (%)",
+   "kind": "slider",
+   "min": 0,
+   "max": 100,
+   "step": 5,
+   "default": 0
+  }
+ ],
+ "script": "// ClearDockBar - normal iPhone dock (SBDockView), not the floating dock.\n// SpringBoard fades the dock background itself via setBackgroundAlpha:; scale that value.\nlet on = true;\nfunction alpha() { return on ? (pref(\"opacity\") || 0) / 100 : 1; }\nhook(\"SBDockView\", \"setBackgroundAlpha:\", (self, orig, a) => orig(a * alpha()));\nfunction apply() {\n  for (const dock of views(\"SBDockView\")) {\n    try { dock.setBackgroundAlpha_(alpha()); } catch (e) {}\n    try {\n      const bg = dock.backgroundView();\n      if (bg) bg.setAlpha_(alpha());\n    } catch (e) {}\n  }\n}\napply();\nonPrefs(apply);\nonSwitch(state => { on = state; apply(); });\nevery(5, apply);\n"
+}
