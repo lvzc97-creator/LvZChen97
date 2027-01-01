@@ -1,0 +1,21 @@
+{
+ "id": "com.lzc.cleardockbar",
+ "name": "ClearDockBar",
+ "version": "1.2",
+ "author": "灭建国",
+ "description": "普通 iPhone Dock 背景透明，图标站在壁纸上。",
+ "section": "Dock",
+ "only": "bar",
+ "prefs": [
+  {
+   "key": "opacity",
+   "title": "背景不透明度 (%)",
+   "kind": "slider",
+   "min": 0,
+   "max": 100,
+   "step": 5,
+   "default": 0
+  }
+ ],
+ "script": "// ClearDockBar v1.2 diagnostic: dump dock view tree with frames.\nlet on = true;\nfunction dump(v, depth) {\n  let f = \"?\"; try { f = JSON.stringify(v.frame()); } catch (e) {}\n  let g = \"?\"; try { g = v.sbh_hasGlass ? String(v.sbh_hasGlass()) : \"no-method\"; } catch (e) { g = \"err\"; }\n  log(\"CDB \" + \"  \".repeat(depth) + String(v.class()) + \" frame=\" + f + \" glass=\" + g + \" alpha=\" + v.alpha() + \" hidden=\" + v.isHidden());\n  if (depth < 2) for (const s of v.subviews()) dump(s, depth + 1);\n}\nfunction apply() {\n  for (const dock of views(\"SBDockView\")) {\n    try { dock.setBackgroundAlpha_(1); } catch (e) {}\n    let bg = null; try { bg = dock.backgroundView(); } catch (e) {}\n    log(\"CDB dock backgroundView=\" + (bg ? String(bg.class()) : \"nil\"));\n    dump(dock, 0);\n  }\n}\napply();\nonSwitch(state => { on = state; apply(); });\n"
+}
