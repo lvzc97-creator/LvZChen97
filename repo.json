@@ -5,13 +5,13 @@
   {
    "id": "com.lzc.cleardockbar",
    "name": "ClearDockBar",
-   "version": "1.0",
+   "version": "1.1",
    "author": "灭建国",
    "description": "普通 iPhone Dock 背景透明，图标站在壁纸上。",
    "section": "Dock",
    "only": "bar",
-   "file": "com.lzc.cleardockbar-1.0.json",
-   "sha256": "13a7fee05a84e3558945f8051b1ceac2674c2e37ebcf3209a5ff6fd221b92f4e",
+   "file": "com.lzc.cleardockbar-1.1.json",
+   "sha256": "c1d9172a18cd238384c520561570d3bce0bb9d5581e9c1c3d4ad0a5e43de4408",
    "icon": "com.lzc.cleardockbar.png"
   }
  ],
